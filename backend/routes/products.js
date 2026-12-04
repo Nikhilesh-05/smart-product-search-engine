@@ -60,10 +60,7 @@ router.get('/', async (req, res, next) => {
       pool.query(dataSql, dataParams),
     ]);
 
-    HEAD
     // Parse JSON attributes
-
-    3f19677(Enhance smart product search engine)
     products.forEach(p => {
       if (p.attributes && typeof p.attributes === 'string') {
         try { p.attributes = JSON.parse(p.attributes); } catch (e) { }
@@ -191,7 +188,6 @@ router.get('/category/:categorySlug', async (req, res, next) => {
       [categorySlug, filters, minPrice, maxPrice, sortBy, page, perPage]
     );
 
-<<<<<<< HEAD
     // The stored procedure returns:
     // results[0] = products array
     // results[1] = [{total_count: N}]
@@ -199,11 +195,6 @@ router.get('/category/:categorySlug', async (req, res, next) => {
     const totalCount = results[1]?.[0]?.total_count || 0;
 
     // Parse JSON attributes if string
-=======
-    const products = results[0] || [];
-    const totalCount = results[1]?.[0]?.total_count || 0;
-
->>>>>>> 3f19677 (Enhance smart product search engine)
     products.forEach(p => {
       if (p.attributes && typeof p.attributes === 'string') {
         try { p.attributes = JSON.parse(p.attributes); } catch (e) { }
